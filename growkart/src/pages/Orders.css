@@ -1,0 +1,225 @@
+/* ===============================
+   ORDERS CONTAINER (CARD STYLE)
+================================= */
+
+.orders-container {
+  padding: 50px;
+  max-width: 1200px;
+  margin: 60px auto;
+  font-family: "Inter", "Segoe UI", "Helvetica Neue", sans-serif;
+  color: #333;
+
+  /* NEW DESIGN */
+  background: #ffffff;
+  border-radius: 25px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* TITLE */
+
+.orders-container h2 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-align: center;
+  color: #1b4332;
+}
+
+/* ===============================
+   TABLE STRUCTURE
+================================= */
+
+.orders-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 20px; /* More space between rows */
+}
+
+/* HEADER */
+
+.orders-table th,
+.orders-table td {
+  text-align: left;
+  padding: 18px 15px;
+  vertical-align: middle;
+}
+
+.orders-table th {
+  background: #f8fafc;
+  font-weight: 600;
+  font-size: 14px;
+  color: #555;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+/* ===============================
+   ROW CARD STYLE
+================================= */
+
+.orders-table tbody tr {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid #eeeeee;
+}
+
+.orders-table tbody tr:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.orders-table tbody td {
+  border-top: 1px solid #f1f1f1;
+}
+
+/* ===============================
+   PRODUCT CELL
+================================= */
+
+.orders-table td > div {
+  display: flex;
+  align-items: center;
+  gap: 18px; /* More spacing */
+}
+
+/* PRODUCT IMAGE */
+
+.orders-table img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  transition: transform 0.3s ease;
+}
+
+.orders-table img:hover {
+  transform: scale(1.08);
+}
+
+/* PRODUCT NAME */
+
+.orders-table td span {
+  font-weight: 600;
+  font-size: 15px;
+  color: #222;
+}
+
+/* ===============================
+   STATUS BADGES
+================================= */
+
+.status {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  text-align: center;
+  min-width: 110px;
+}
+
+.status.placed {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.cancelled {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.status.delivered {
+  background: #d4edda;
+  color: #155724;
+}
+
+/* ===============================
+   CANCEL BUTTON
+================================= */
+
+.cancel-btn {
+  padding: 10px 22px;
+  background: #ff4d4d;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.cancel-btn:hover {
+  background: #cc0000;
+  transform: translateY(-2px);
+}
+
+/* ===============================
+   EMPTY MESSAGE
+================================= */
+
+.empty-orders {
+  text-align: center;
+  font-size: 18px;
+  color: #777;
+  margin-top: 60px;
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 992px) {
+  .orders-table td > div {
+    gap: 10px;
+  }
+
+  .orders-table img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .orders-container {
+    padding: 25px;
+  }
+
+  .orders-table th,
+  .orders-table td {
+    padding: 12px 10px;
+  }
+
+  .orders-table img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .cancel-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .orders-container {
+    padding: 20px;
+  }
+
+  .orders-table img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .status {
+    font-size: 12px;
+    min-width: 90px;
+  }
+
+  .cancel-btn {
+    font-size: 13px;
+    padding: 8px;
+  }
+}

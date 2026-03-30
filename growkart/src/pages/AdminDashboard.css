@@ -1,0 +1,455 @@
+/* =========================
+   GLOBAL
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+body {
+  background: linear-gradient(
+    180deg,
+    #b8c2bd 0%,
+    #aeb8b3 40%,
+    #a5b0aa 100%
+  );
+}
+
+/* =========================
+   LAYOUT
+========================= */
+.admin-container {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+/* =========================
+   SIDEBAR - PREMIUM VERSION
+========================= */
+.admin-sidebar {
+  width: 270px;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #1b4332, #2d6a4f);
+  padding: 40px 25px;
+  color: white;
+  box-shadow: 6px 0 25px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Brand Title */
+.sidebar-title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.sidebar-subtitle {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.8;
+  margin-bottom: 40px;
+}
+
+/* Menu */
+.admin-sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.admin-sidebar li {
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+  font-weight: 500;
+  text-align: center;
+  position: relative;
+}
+
+/* Hover effect */
+.admin-sidebar li:hover {
+  background: white;
+  color: #1b4332;
+  transform: translateX(8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Smooth transition */
+.admin-sidebar li:active {
+  transform: scale(0.96);
+}
+/* =========================
+   MAIN CONTENT
+========================= */
+.admin-main {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+  background: transparent;
+}
+
+/* =========================
+   CARD CONTAINERS
+========================= */
+.users-container,
+.addproduct-container,
+.product-container,
+.orders-container,
+.cart_container {
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid #e4e7eb;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+}
+
+/* =========================
+   USERS TABLE
+========================= */
+.users-container h2 {
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.user-table thead {
+  background: #2e7d32;
+  color: white;
+}
+
+.user-table th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.user-table td {
+  padding: 16px;
+  border-bottom: 1px solid #f1f1f1;
+  word-wrap: break-word;
+}
+
+.user-table tr:hover {
+  background: #f9fafb;
+}
+
+/* =========================
+   ADD PRODUCT FORM
+========================= */
+.addproduct-container h2 {
+  margin-bottom: 30px;
+  text-align: center;
+  font-size: 22px;
+}
+
+.form-row {
+  margin-bottom: 20px;
+}
+
+.form-row label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.15);
+  outline: none;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 14px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 14px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background: #1b5e20;
+}
+
+/* =========================
+   PRODUCT SECTION
+========================= */
+.product-container h2 {
+  margin: 20px 0;
+}
+
+.category-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.category-header button {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #d1d5db;
+  background: white;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.category-header button:hover,
+.category-header button.active {
+  background: #2e7d32;
+  color: white;
+  border-color: #2e7d32;
+}
+
+/* =========================
+   PRODUCT GRID
+========================= */
+.product-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 30px;
+  margin-top: 25px;
+}
+
+.product-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.product-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.product-card h3 {
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.product-card p {
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #555;
+}
+
+/* =========================
+   BUTTON GROUP
+========================= */
+.btn-group {
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+}
+
+.btn-group button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.btn-group button:first-child {
+  background: #2e7d32;
+  color: white;
+}
+
+.btn-group button:first-child:hover {
+  background: #1b5e20;
+}
+
+.btn-group button:last-child {
+  background: #ef4444;
+  color: white;
+}
+
+.btn-group button:last-child:hover {
+  background: #b91c1c;
+}
+
+/* =========================
+   ORDERS & CART TABLES
+========================= */
+.orders-table,
+.cart_table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table th,
+.cart_table th {
+  background: #2e7d32;
+  color: white;
+  padding: 14px;
+}
+
+.orders-table td,
+.cart_table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.cancel-btn,
+.remove-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #ef4444;
+  color: white;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .admin-container {
+    flex-direction: column;
+  }
+
+  .admin-sidebar {
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+  }
+
+  .admin-sidebar ul {
+    display: flex;
+    gap: 15px;
+  }
+
+  .admin-main {
+    padding: 20px;
+  }
+
+  .product-cards {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================
+   EDIT MODAL FIX
+========================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-box {
+  width: 420px;
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+.modal-box h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.edit-form input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.edit-form input:focus {
+  border-color: #2e7d32;
+  box-shadow: 0 0 0 3px rgba(46,125,50,0.15);
+  outline: none;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.update-btn {
+  flex: 1;
+  padding: 12px;
+  background: #2e7d32;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.update-btn:hover {
+  background: #1b5e20;
+}
+
+.cancel-btn-modal {
+  flex: 1;
+  padding: 12px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.cancel-btn-modal:hover {
+  background: #b91c1c;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

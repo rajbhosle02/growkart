@@ -1,0 +1,73 @@
+
+
+/* Page background */
+body {
+  background: linear-gradient(135deg, #f6f9fc, #e9eff5);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Main container */
+.register-container {
+  width: 380px;
+  margin: 80px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Heading */
+.register-container h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* Input fields */
+.register-container input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.register-container input:focus {
+  border-color: #4caf50;
+}
+
+/* Button */
+.register-container button {
+  width: 100%;
+  padding: 12px;
+  background: #4caf50;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.register-container button:hover {
+  background: #43a047;
+}
+
+/* Message text */
+.register-container p {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #d32f2f;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .register-container {
+    width: 90%;
+    margin: 40px auto;
+  }
+}

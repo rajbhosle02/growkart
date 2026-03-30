@@ -1,0 +1,142 @@
+/* REMOVE DEFAULT SPACING */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+/* FULL SCREEN BACKGROUND */
+.hero-section {
+  height: 100vh;
+  width: 100vw;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* DARK OVERLAY */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* CENTER GLASS CARD */
+.hero-card {
+  position: relative;
+  z-index: 2;
+
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+
+  padding: 50px 70px;
+  border-radius: 20px;
+
+  text-align: center;
+  color: white;
+
+  max-width: 500px;
+  width: 90%;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* TITLE */
+.hero-card h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: #22c55e;
+}
+
+/* SUBTITLE */
+.hero-card p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  color: #e5e5e5;
+}
+
+/* BUTTONS */
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  padding: 14px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+  min-width: 140px;
+}
+
+/* LOGIN */
+.login-btn {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+}
+
+.login-btn:hover {
+  transform: translateY(-4px);
+}
+
+/* REGISTER */
+.register-btn {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  color: white;
+}
+
+.register-btn:hover {
+  transform: translateY(-4px);
+}
+/* Make page full height */
+html, body, #root {
+  height: 100%;
+}
+
+/* Remove default body spacing */
+body {
+  margin: 0;
+}
+
+/* Make hero full screen */
+.hero-section {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Keep card above overlay */
+.hero-card {
+  position: relative;
+  z-index: 2;
+}
